@@ -17,7 +17,7 @@ This report describes how the road accident analysis tool was built. The tool wa
 2. **CSV loader.** `loader.py` reads the CSV with Python's `csv` module and returns rows as dictionaries. It reports a clear error if the file is missing.
 3. **Cleaning.** `cleaner.py` fills missing numbers with the column median, fills missing text with "Unknown", removes exact duplicates using a Python set, flags outliers and normalises dates and times.
 4. **Storage.** `database.py` creates a SQLite table from the CSV header and inserts the clean rows. It also holds the SQL queries for the four questions.
-5. **Analysis and display.** `analysis.py` adds the extra maths (linear regression) and prints simple text tables. `main.py` loads and cleans the data automatically on startup and then offers a menu of the four questions.
+5. **Analysis and display.** `analysis.py` adds the extra maths (linear regression) and prints simple text tables, summaries and text bar charts. `main.py` loads and cleans the data automatically on startup and then offers a menu of the four questions.
 6. **Testing.** I ran the tool on the sample file, an empty file, a one-row file and a wrong file name to check error handling.
 
 ## Changes from the original design
