@@ -1,0 +1,11 @@
+Accident_Index,Longitude,Latitude,Accident_Severity,Number_of_Vehicles,Number_of_Casualties,Date,Day_of_Week,Time,Road_Type,Speed_limit,Light_Conditions,Weather_Conditions,Road_Surface_Conditions,Urban_or_Rural_Area
+2024010100001,-0.1276,51.5074,2,2,1,2024-03-15,6,14:35,Single carriageway,30,Daylight,Raining no high winds,Wet or damp,1
+2024010100002,-0.1300,51.5100,3,1,0,15/03/2024,6,09:05,Dual carriageway,40,Daylight,Fine no high winds,Dry,1
+2024010100003,-0.1400,51.5200,1,3,2,2024-03-16,7,22:10,Roundabout,30,Darkness - lights lit,Fine no high winds,Dry,1
+2024010100004,-0.1500,51.5300,3,2,1,2024-03-17,1,08:00,Single carriageway,30,Daylight,Raining no high winds,Wet or damp,2
+2024010100005,-0.1600,51.5400,2,2,1,2024-03-18,2,17:45,Dual carriageway,50,Daylight,Fine no high winds,Dry,2
+2024010100006,-0.1700,51.5500,3,1,0,2024-03-19,3,12:30,Single carriageway,30,Daylight,Fog or mist,Wet or damp,1
+2024010100007,-0.1800,51.5600,2,2,1,2024-03-20,4,18:00,Single carriageway,40,Darkness - no lighting,Raining no high winds,Wet or damp,2
+2024010100008,-0.1900,51.5700,3,1,0,2024-03-21,5,10:15,Roundabout,30,Daylight,Fine no high winds,Dry,1
+2024010100009,-0.2000,51.5800,1,2,3,2024-03-22,6,23:50,Single carriageway,60,Darkness - lights lit,Raining no high winds,Wet or damp,2
+2024010100001,-0.1276,51.5074,2,2,1,2024-03-15,6,14:35,Single carriageway,30,Daylight,Raining no high winds,Wet or damp,1

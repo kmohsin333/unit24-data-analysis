@@ -1,0 +1,4 @@
+tool.log
+*.db
+data/stats19_2024.csv
+__pycache__/
