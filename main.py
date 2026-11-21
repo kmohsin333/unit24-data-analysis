@@ -52,46 +52,40 @@ def load_and_clean(file_path):
     return header, rows, removed
 
 
-def run_analysis():
-    """Run all four analysis questions and print results."""
+def run_one_question(n):
+    """Run a single analysis question (1 to 4)."""
     if not os.path.exists(config.DB_PATH):
-        print("No database found. Please load and clean data first (option 1).")
+        print("No database found. Please restart the tool.")
         return
 
     conn = sqlite3.connect(config.DB_PATH)
-    os.makedirs(config.OUTPUT_DIR, exist_ok=True)
 
-    # Q1
-    print("\n--- Q1: Accident severity by weather condition ---")
-    cols, rows = database.q1_weather_severity(conn)
-    analysis.print_table(cols, rows)
-    logging.info("Ran Q1.")
-
-    # Q2
-    print("\n--- Q2: Casualties by road type ---")
-    cols, rows = database.q2_road_type_casualties(conn)
-    analysis.print_table(cols, rows)
-    logging.info("Ran Q2.")
-
-    # Q3
-    print("\n--- Q3: Average casualties by speed limit ---")
-    cols, rows = database.q3_speed_vs_casualties(conn)
-    analysis.print_table(cols, rows)
-    # simple linear regression in Python
-    xs = [float(r[0]) for r in rows]
-    ys = [float(r[1]) for r in rows]
-    a, b = analysis.linear_regression(xs, ys)
-    print("  Linear regression: casualties = %.3f + %.3f * speed_limit" % (a, b))
-    logging.info("Ran Q3.")
-
-    # Q4
-    print("\n--- Q4: Accidents by day of week ---")
-    cols, rows = database.q4_peak_times(conn)
-    analysis.print_table(cols, rows)
-    logging.info("Ran Q4.")
+    if n == 1:
+        print("\n--- Q1: Accident severity by weather condition ---")
+        cols, rows = database.q1_weather_severity(conn)
+        analysis.print_table(cols, rows)
+        logging.info("Ran Q1.")
+    elif n == 2:
+        print("\n--- Q2: Casualties by road type ---")
+        cols, rows = database.q2_road_type_casualties(conn)
+        analysis.print_table(cols, rows)
+        logging.info("Ran Q2.")
+    elif n == 3:
+        print("\n--- Q3: Average casualties by speed limit ---")
+        cols, rows = database.q3_speed_vs_casualties(conn)
+        analysis.print_table(cols, rows)
+        xs = [float(r[0]) for r in rows]
+        ys = [float(r[1]) for r in rows]
+        a, b = analysis.linear_regression(xs, ys)
+        print("  Linear regression: casualties = %.3f + %.3f * speed_limit" % (a, b))
+        logging.info("Ran Q3.")
+    elif n == 4:
+        print("\n--- Q4: Accidents by day of week ---")
+        cols, rows = database.q4_peak_times(conn)
+        analysis.print_table(cols, rows)
+        logging.info("Ran Q4.")
 
     conn.close()
-    print("\nAnalysis complete. Results printed above.")
 
 
 def show_dictionary(header):
@@ -104,40 +98,64 @@ def show_dictionary(header):
         print("  %d. %s" % (i, h))
 
 
-def main_menu():
-    """Show the menu and handle the user's choice."""
+def startup_load():
+    """Load and clean data automatically when the tool starts."""
     header = None
+    # try the real data set first
+    if os.path.exists(config.DATASET_PATH):
+        print("Found real data set: %s" % config.DATASET_PATH)
+        header, rows, removed = load_and_clean(config.DATASET_PATH)
+    else:
+        print("Real data set not found (%s)." % config.DATASET_PATH)
+        print("Using sample file for demonstration: %s" % config.SAMPLE_PATH)
+        header, rows, removed = load_and_clean(config.SAMPLE_PATH)
+
+    if header is None:
+        print("Could not load any data. Please check the file paths in config.py.")
+        logging.error("No data could be loaded at startup.")
+        return None
+
+    print("\nData cleaned and ready to use (%d clean rows)." % len(rows))
+    if config.DATASET_PATH not in ("",) and not os.path.exists(config.DATASET_PATH):
+        print("Note: results below come from the sample file.")
+        print("For a full analysis, place stats19_2024.csv in the data/ folder.")
+    logging.info("Startup load complete: %d clean rows." % len(rows))
+    return header
+
+
+def main_menu(header):
+    """Show the menu and handle the user's choice."""
     while True:
         print("\n=== Road Accident Analysis Tool ===")
-        print("1. Load and clean the data")
-        print("2. Run the analysis (questions 1 to 4)")
-        print("3. Show the data dictionary")
-        print("4. Exit")
-        choice = input("Enter your choice (1-4): ").strip()
+        print("1. Q1: Accident severity by weather")
+        print("2. Q2: Casualties by road type")
+        print("3. Q3: Speed limit vs severity")
+        print("4. Q4: Peak times and days")
+        print("5. Show the data dictionary")
+        print("6. Exit")
+        choice = input("Enter your choice (1-6): ").strip()
 
-        if choice == "1":
-            path = input("File path (press Enter for %s): " % config.SAMPLE_PATH).strip()
-            if path == "":
-                path = config.SAMPLE_PATH
-            header, rows, removed = load_and_clean(path)
-        elif choice == "2":
-            run_analysis()
-        elif choice == "3":
+        if choice in ("1", "2", "3", "4"):
+            run_one_question(int(choice))
+        elif choice == "5":
             show_dictionary(header)
-        elif choice == "4":
+        elif choice == "6":
             print("Goodbye.")
             logging.info("Tool closed by user.")
             break
         else:
-            print("Invalid choice. Please type 1, 2, 3 or 4.")
+            print("Invalid choice. Please type 1 to 6.")
 
 
 def main():
     setup_logging()
     logging.info("Tool started.")
     print("Road Accident Analysis Tool")
-    print("Type 1, 2, 3 or 4 to choose an option.")
-    main_menu()
+    print("Loading and cleaning the data automatically...")
+    header = startup_load()
+    if header is None:
+        return
+    main_menu(header)
 
 
 if __name__ == "__main__":

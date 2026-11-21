@@ -1,21 +1,23 @@
 Road Accident Analysis Tool
-Type 1, 2, 3 or 4 to choose an option.
-
-=== Road Accident Analysis Tool ===
-1. Load and clean the data
-2. Run the analysis (questions 1 to 4)
-3. Show the data dictionary
-4. Exit
-Enter your choice (1-4): File path (press Enter for data/sample_10_rows.csv): Loaded 10 rows.
+Loading and cleaning the data automatically...
+Real data set not found (data/stats19_2024.csv).
+Using sample file for demonstration: data/sample_10_rows.csv
+Loaded 10 rows.
 Removed 1 duplicate rows.
 Saved 9 clean rows to the database.
 
+Data cleaned and ready to use (9 clean rows).
+Note: results below come from the sample file.
+For a full analysis, place stats19_2024.csv in the data/ folder.
+
 === Road Accident Analysis Tool ===
-1. Load and clean the data
-2. Run the analysis (questions 1 to 4)
-3. Show the data dictionary
-4. Exit
-Enter your choice (1-4): 
+1. Q1: Accident severity by weather
+2. Q2: Casualties by road type
+3. Q3: Speed limit vs severity
+4. Q4: Peak times and days
+5. Show the data dictionary
+6. Exit
+Enter your choice (1-6): 
 --- Q1: Accident severity by weather condition ---
   Weather_Conditions    | Accident_Severity | n
   ----------------------+-------------------+--
@@ -27,6 +29,14 @@ Enter your choice (1-4):
   Raining no high winds | 2                 | 2
   Raining no high winds | 3                 | 1
 
+=== Road Accident Analysis Tool ===
+1. Q1: Accident severity by weather
+2. Q2: Casualties by road type
+3. Q3: Speed limit vs severity
+4. Q4: Peak times and days
+5. Show the data dictionary
+6. Exit
+Enter your choice (1-6): 
 --- Q2: Casualties by road type ---
   Road_Type          | accidents | casualties
   -------------------+-----------+-----------
@@ -34,6 +44,14 @@ Enter your choice (1-4):
   Roundabout         | 2         | 2         
   Dual carriageway   | 2         | 1         
 
+=== Road Accident Analysis Tool ===
+1. Q1: Accident severity by weather
+2. Q2: Casualties by road type
+3. Q3: Speed limit vs severity
+4. Q4: Peak times and days
+5. Show the data dictionary
+6. Exit
+Enter your choice (1-6): 
 --- Q3: Average casualties by speed limit ---
   Speed_limit | avg_casualties | n
   ------------+----------------+--
@@ -43,6 +61,14 @@ Enter your choice (1-4):
   60          | 3.0            | 1
   Linear regression: casualties = -1.870 + 0.071 * speed_limit
 
+=== Road Accident Analysis Tool ===
+1. Q1: Accident severity by weather
+2. Q2: Casualties by road type
+3. Q3: Speed limit vs severity
+4. Q4: Peak times and days
+5. Show the data dictionary
+6. Exit
+Enter your choice (1-6): 
 --- Q4: Accidents by day of week ---
   Day_of_Week | n
   ------------+--
@@ -54,11 +80,36 @@ Enter your choice (1-4):
   6           | 3
   7           | 1
 
-Analysis complete. Results printed above.
+=== Road Accident Analysis Tool ===
+1. Q1: Accident severity by weather
+2. Q2: Casualties by road type
+3. Q3: Speed limit vs severity
+4. Q4: Peak times and days
+5. Show the data dictionary
+6. Exit
+Enter your choice (1-6): 
+Data dictionary (fields in the file):
+  1. Accident_Index
+  2. Longitude
+  3. Latitude
+  4. Accident_Severity
+  5. Number_of_Vehicles
+  6. Number_of_Casualties
+  7. Date
+  8. Day_of_Week
+  9. Time
+  10. Road_Type
+  11. Speed_limit
+  12. Light_Conditions
+  13. Weather_Conditions
+  14. Road_Surface_Conditions
+  15. Urban_or_Rural_Area
 
 === Road Accident Analysis Tool ===
-1. Load and clean the data
-2. Run the analysis (questions 1 to 4)
-3. Show the data dictionary
-4. Exit
-Enter your choice (1-4): Goodbye.
+1. Q1: Accident severity by weather
+2. Q2: Casualties by road type
+3. Q3: Speed limit vs severity
+4. Q4: Peak times and days
+5. Show the data dictionary
+6. Exit
+Enter your choice (1-6): Goodbye.

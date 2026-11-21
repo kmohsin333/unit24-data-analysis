@@ -9,16 +9,25 @@ stores it in a SQLite database and answers four analysis questions.
 ## How to run
 1. Open a terminal in this folder.
 2. (Optional) Put the real data file at `data/stats19_2024.csv`.
-   For a quick demo use the sample file `data/sample_10_rows.csv`.
+   For a quick demo the sample file `data/sample_10_rows.csv` is used automatically.
 3. Run:
    ```
    python main.py
    ```
-4. Choose from the menu:
-   - 1: Load and clean the data
-   - 2: Run the analysis (questions 1 to 4)
-   - 3: Show the data dictionary
-   - 4: Exit
+4. The tool loads and cleans the data on startup and prints "Data cleaned and ready".
+   Then choose from the menu:
+   - 1: Q1 - Accident severity by weather
+   - 2: Q2 - Casualties by road type
+   - 3: Q3 - Speed limit vs severity
+   - 4: Q4 - Peak times and days
+   - 5: Show the data dictionary
+   - 6: Exit
+
+## Note on the data set
+The tool analyses ALL rows of whatever file is loaded. The sample file has only
+10 rows (9 after removing a duplicate), so the demo results are small. With the
+real stats19_2024.csv (tens of thousands of rows) every result reflects the whole
+data set. No code change is needed.
 
 ## Files
 - `config.py` - all settings in one place
