@@ -87,26 +87,25 @@ Road type with most casualties: Single carriageway (93099 casualties in 73618 ac
 5. Show the data dictionary
 6. Exit
 Enter your choice (1-6): 
---- Q3: Average casualties by speed limit ---
-  speed_limit | avg_casualties     | n    
-  ------------+--------------------+------
-  -1          | 1.0                | 3    
-  20          | 1.1251522694772522 | 18881
-  30          | 1.2141592216009711 | 50257
-  40          | 1.3656274444071963 | 8949 
-  50          | 1.4711415134672936 | 4678 
-  60          | 1.4656542607600913 | 12709
-  70          | 1.518348623853211  | 5450 
-  Linear regression: casualties = 1.003 + 0.008 * speed_limit
-Average casualties by speed limit:
-  -1 mph                     | ################ 1
-  20 mph                     | ################## 1.12515
-  30 mph                     | ################### 1.21416
-  40 mph                     | ###################### 1.36563
-  50 mph                     | ######################## 1.47114
-  60 mph                     | ######################## 1.46565
-  70 mph                     | ######################### 1.51835
-Highest average casualties at 70 mph (1.5 per accident).
+--- Q3: Accidents and casualties by speed limit ---
+  Speed limit | Avg casualties     | Accidents
+  ------------+--------------------+----------
+  20          | 1.1251522694772522 | 18881    
+  30          | 1.2141464385196976 | 50260    
+  40          | 1.3656274444071963 | 8949     
+  50          | 1.4711415134672936 | 4678     
+  60          | 1.4656542607600913 | 12709    
+  70          | 1.518348623853211  | 5450     
+  Linear regression: avg casualties = 0.997 + 0.008 * speed_limit
+Number of accidents by speed limit:
+  20 mph                     | ######### 18881
+  30 mph                     | ######################### 50260
+  40 mph                     | #### 8949
+  50 mph                     | ## 4678
+  60 mph                     | ###### 12709
+  70 mph                     | ## 5450
+Most accidents (50260) happened at 30 mph.
+Highest average casualties at 70 mph (1.52 per accident).
 
 === Road Accident Analysis Tool ===
 1. Q1: Accident severity by weather

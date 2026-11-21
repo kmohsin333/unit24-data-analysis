@@ -10,7 +10,7 @@ def _median_of(rows, field):
     values = []
     for row in rows:
         val = row.get(field, "").strip()
-        if val != "":
+        if val != "" and val != "-1":
             try:
                 values.append(float(val))
             except ValueError:
@@ -27,8 +27,11 @@ def fill_missing(rows):
     for row in rows:
         for field in config.NUMERIC_FIELDS:
             val = row.get(field, "").strip()
-            if val == "":
-                row[field] = str(medians[field])
+            if val == "" or val == "-1":
+                m = medians[field]
+                if m == int(m):
+                    m = int(m)
+                row[field] = str(m)
         for field in config.TEXT_FIELDS:
             val = row.get(field, "").strip()
             if val == "":
@@ -54,13 +57,13 @@ def flag_outliers(rows):
     for row in rows:
         outlier = "no"
         try:
-            speed = float(row.get("Speed_limit", 0))
+            speed = float(row.get("speed_limit", 0))
             if speed < 20 or speed > 70:
                 outlier = "yes"
         except ValueError:
             pass
         try:
-            cas = float(row.get("Number_of_Casualties", 0))
+            cas = float(row.get("number_of_casualties", 0))
             if cas > 5:
                 outlier = "yes"
         except ValueError:

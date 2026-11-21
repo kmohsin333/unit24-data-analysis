@@ -67,11 +67,12 @@ def run_one_question(n):
             print("  (no data)")
             conn.close()
             return
-        # total accidents per weather
+        # total accidents per weather (decode coded values for readability)
         totals = {}
         sev_counts = {"1": 0, "2": 0, "3": 0}
         for weather, sev, cnt in rows:
-            totals[weather] = totals.get(weather, 0) + cnt
+            wname = config.WEATHER_MAP.get(str(weather).strip(), weather)
+            totals[wname] = totals.get(wname, 0) + cnt
             sev_counts[sev] = sev_counts.get(sev, 0) + cnt
         total = sum(totals.values())
         print("Total accidents analysed: %d" % total)
@@ -80,39 +81,47 @@ def run_one_question(n):
         top_val = max(totals.values())
         top_names = [k for k, v in totals.items() if v == top_val]
         print("Most accidents happened in: %s (%d)" % (", ".join(top_names), top_val))
-        sev_names = {"1": "fatal", "2": "serious", "3": "slight"}
-        print("Severity: " + ", ".join("%s=%d" % (sev_names[k], v)
+        sev_names = config.SEVERITY_MAP
+        print("Severity: " + ", ".join("%s=%d" % (sev_names.get(k, k), v)
               for k, v in sev_counts.items()))
+        # detailed table with decoded values
+        decoded = [(config.WEATHER_MAP.get(str(w).strip(), w),
+                    config.SEVERITY_MAP.get(str(s).strip(), s), n) for w, s, n in rows]
         print("\nDetailed table:")
-        analysis.print_table(cols, rows)
+        analysis.print_table(["Weather", "Severity", "Count"], decoded)
         logging.info("Ran Q1.")
 
     elif n == 2:
         print("\n--- Q2: Casualties by road type ---")
         cols, rows = database.q2_road_type_casualties(conn)
-        analysis.print_table(cols, rows)
+        decoded = [(config.ROAD_TYPE_MAP.get(str(r[0]).strip(), r[0]), r[1], r[2])
+                    for r in rows]
+        analysis.print_table(["Road type", "Accidents", "Casualties"], decoded)
         if rows:
             top = max(rows, key=lambda r: r[2])
+            top_name = config.ROAD_TYPE_MAP.get(str(top[0]).strip(), top[0])
             print("Road type with most casualties: %s (%d casualties in %d accidents)."
-                  % (top[0], top[2], top[1]))
+                  % (top_name, top[2], top[1]))
         logging.info("Ran Q2.")
 
     elif n == 3:
-        print("\n--- Q3: Average casualties by speed limit ---")
+        print("\n--- Q3: Accidents and casualties by speed limit ---")
         cols, rows = database.q3_speed_vs_casualties(conn)
-        analysis.print_table(cols, rows)
+        analysis.print_table(["Speed limit", "Avg casualties", "Accidents"], rows)
         if rows:
             xs = [float(r[0]) for r in rows]
             ys = [float(r[1]) for r in rows]
             a, b = analysis.linear_regression(xs, ys)
-            print("  Linear regression: casualties = %.3f + %.3f * speed_limit"
+            print("  Linear regression: avg casualties = %.3f + %.3f * speed_limit"
                   % (a, b))
-            print("Average casualties by speed limit:")
+            print("Number of accidents by speed limit:")
             analysis.bar_chart([str(r[0]) + " mph" for r in rows],
-                              [float(r[1]) for r in rows])
-            top = max(rows, key=lambda r: float(r[1]))
-            print("Highest average casualties at %s mph (%.1f per accident)."
-                  % (top[0], float(top[1])))
+                              [int(r[2]) for r in rows])
+            top_n = max(rows, key=lambda r: int(r[2]))
+            top_avg = max(rows, key=lambda r: float(r[1]))
+            print("Most accidents (%d) happened at %s mph." % (int(top_n[2]), top_n[0]))
+            print("Highest average casualties at %s mph (%.2f per accident)."
+                  % (top_avg[0], float(top_avg[1])))
         logging.info("Ran Q3.")
 
     elif n == 4:
