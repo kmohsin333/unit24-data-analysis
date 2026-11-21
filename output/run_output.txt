@@ -1,0 +1,64 @@
+Road Accident Analysis Tool
+Type 1, 2, 3 or 4 to choose an option.
+
+=== Road Accident Analysis Tool ===
+1. Load and clean the data
+2. Run the analysis (questions 1 to 4)
+3. Show the data dictionary
+4. Exit
+Enter your choice (1-4): File path (press Enter for data/sample_10_rows.csv): Loaded 10 rows.
+Removed 1 duplicate rows.
+Saved 9 clean rows to the database.
+
+=== Road Accident Analysis Tool ===
+1. Load and clean the data
+2. Run the analysis (questions 1 to 4)
+3. Show the data dictionary
+4. Exit
+Enter your choice (1-4): 
+--- Q1: Accident severity by weather condition ---
+  Weather_Conditions    | Accident_Severity | n
+  ----------------------+-------------------+--
+  Fine no high winds    | 1                 | 1
+  Fine no high winds    | 2                 | 1
+  Fine no high winds    | 3                 | 2
+  Fog or mist           | 3                 | 1
+  Raining no high winds | 1                 | 1
+  Raining no high winds | 2                 | 2
+  Raining no high winds | 3                 | 1
+
+--- Q2: Casualties by road type ---
+  Road_Type          | accidents | casualties
+  -------------------+-----------+-----------
+  Single carriageway | 5         | 6         
+  Roundabout         | 2         | 2         
+  Dual carriageway   | 2         | 1         
+
+--- Q3: Average casualties by speed limit ---
+  Speed_limit | avg_casualties | n
+  ------------+----------------+--
+  30          | 0.8            | 5
+  40          | 0.5            | 2
+  50          | 1.0            | 1
+  60          | 3.0            | 1
+  Linear regression: casualties = -1.870 + 0.071 * speed_limit
+
+--- Q4: Accidents by day of week ---
+  Day_of_Week | n
+  ------------+--
+  1           | 1
+  2           | 1
+  3           | 1
+  4           | 1
+  5           | 1
+  6           | 3
+  7           | 1
+
+Analysis complete. Results printed above.
+
+=== Road Accident Analysis Tool ===
+1. Load and clean the data
+2. Run the analysis (questions 1 to 4)
+3. Show the data dictionary
+4. Exit
+Enter your choice (1-4): Goodbye.
