@@ -53,6 +53,31 @@ def linear_regression(xs, ys):
     return a, b
 
 
+DAY_NAMES = {1: "Sunday", 2: "Monday", 3: "Tuesday", 4: "Wednesday",
+             5: "Thursday", 6: "Friday", 7: "Saturday"}
+
+
+def day_name(n):
+    """Turn a STATS19 day number (1=Sunday) into a name."""
+    try:
+        return DAY_NAMES.get(int(n), str(n))
+    except (ValueError, TypeError):
+        return str(n)
+
+
+def bar_chart(labels, values, width=25):
+    """Print a simple text bar chart."""
+    if not values:
+        print("  (no data)")
+        return
+    maxv = max(values)
+    if maxv == 0:
+        maxv = 1
+    for label, v in zip(labels, values):
+        bar = "#" * int((v / maxv) * width)
+        print("  %-26s | %s %g" % (str(label), bar, v))
+
+
 def chi_square(observed):
     """Chi-square test for a 2-way table given as a dict of counts.
     observed: dict mapping (row, col) -> count.
