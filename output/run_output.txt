@@ -1,14 +1,11 @@
 Road Accident Analysis Tool
 Loading and cleaning the data automatically...
-Real data set not found (data/stats19_2024.csv).
-Using sample file for demonstration: data/sample_10_rows.csv
-Loaded 10 rows.
-Removed 1 duplicate rows.
-Saved 9 clean rows to the database.
+Found real data set: data/stats19_2024.csv
+Loaded 100927 rows.
+Removed 0 duplicate rows.
+Saved 100927 clean rows to the database.
 
-Data cleaned and ready to use (9 clean rows).
-Note: results below come from the sample file.
-For a full analysis, place stats19_2024.csv in the data/ folder.
+Data cleaned and ready to use (100927 clean rows).
 
 === Road Accident Analysis Tool ===
 1. Q1: Accident severity by weather
@@ -19,24 +16,49 @@ For a full analysis, place stats19_2024.csv in the data/ folder.
 6. Exit
 Enter your choice (1-6): 
 --- Q1: Accident severity by weather condition ---
-Total accidents analysed: 9
+Total accidents analysed: 100927
 Accidents by weather:
-  Fine no high winds         | ######################### 4
-  Fog or mist                | ###### 1
-  Raining no high winds      | ######################### 4
-Most accidents happened in: Fine no high winds, Raining no high winds (4)
-Severity: fatal=2, serious=3, slight=4
+  Fine, no high winds        | ######################### 79601
+  Raining, no high winds     | ### 12328
+  Snowing, no high winds     |  242
+  Fine, high winds           |  935
+  Raining, high winds        |  1125
+  Snowing, high winds        |  25
+  Fog or mist                |  474
+  Other                      |  3052
+  Unknown                    |  3145
+Most accidents happened in: Fine, no high winds (79601)
+Severity: Fatal=1502, Serious=23567, Slight=75858
 
 Detailed table:
-  Weather_Conditions    | Accident_Severity | n
-  ----------------------+-------------------+--
-  Fine no high winds    | 1                 | 1
-  Fine no high winds    | 2                 | 1
-  Fine no high winds    | 3                 | 2
-  Fog or mist           | 3                 | 1
-  Raining no high winds | 1                 | 1
-  Raining no high winds | 2                 | 2
-  Raining no high winds | 3                 | 1
+  Weather                | Severity | Count
+  -----------------------+----------+------
+  Fine, no high winds    | Fatal    | 1225 
+  Fine, no high winds    | Serious  | 18996
+  Fine, no high winds    | Slight   | 59380
+  Raining, no high winds | Fatal    | 173  
+  Raining, no high winds | Serious  | 2840 
+  Raining, no high winds | Slight   | 9315 
+  Snowing, no high winds | Fatal    | 2    
+  Snowing, no high winds | Serious  | 59   
+  Snowing, no high winds | Slight   | 181  
+  Fine, high winds       | Fatal    | 23   
+  Fine, high winds       | Serious  | 257  
+  Fine, high winds       | Slight   | 655  
+  Raining, high winds    | Fatal    | 36   
+  Raining, high winds    | Serious  | 282  
+  Raining, high winds    | Slight   | 807  
+  Snowing, high winds    | Serious  | 7    
+  Snowing, high winds    | Slight   | 18   
+  Fog or mist            | Fatal    | 8    
+  Fog or mist            | Serious  | 132  
+  Fog or mist            | Slight   | 334  
+  Other                  | Fatal    | 24   
+  Other                  | Serious  | 655  
+  Other                  | Slight   | 2373 
+  Unknown                | Fatal    | 11   
+  Unknown                | Serious  | 339  
+  Unknown                | Slight   | 2795 
 
 === Road Accident Analysis Tool ===
 1. Q1: Accident severity by weather
@@ -47,12 +69,15 @@ Detailed table:
 6. Exit
 Enter your choice (1-6): 
 --- Q2: Casualties by road type ---
-  Road_Type          | accidents | casualties
+  Road type          | Accidents | Casualties
   -------------------+-----------+-----------
-  Single carriageway | 5         | 6         
-  Roundabout         | 2         | 2         
-  Dual carriageway   | 2         | 1         
-Road type with most casualties: Single carriageway (6 casualties in 5 accidents).
+  Single carriageway | 73618     | 93099     
+  Dual carriageway   | 14671     | 20324     
+  Roundabout         | 6204      | 7454      
+  Unknown            | 2568      | 2755      
+  One way street     | 2224      | 2489      
+  Slip road          | 1642      | 2151      
+Road type with most casualties: Single carriageway (93099 casualties in 73618 accidents).
 
 === Road Accident Analysis Tool ===
 1. Q1: Accident severity by weather
@@ -63,19 +88,25 @@ Road type with most casualties: Single carriageway (6 casualties in 5 accidents)
 6. Exit
 Enter your choice (1-6): 
 --- Q3: Average casualties by speed limit ---
-  Speed_limit | avg_casualties | n
-  ------------+----------------+--
-  30          | 0.8            | 5
-  40          | 0.5            | 2
-  50          | 1.0            | 1
-  60          | 3.0            | 1
-  Linear regression: casualties = -1.870 + 0.071 * speed_limit
+  speed_limit | avg_casualties     | n    
+  ------------+--------------------+------
+  -1          | 1.0                | 3    
+  20          | 1.1251522694772522 | 18881
+  30          | 1.2141592216009711 | 50257
+  40          | 1.3656274444071963 | 8949 
+  50          | 1.4711415134672936 | 4678 
+  60          | 1.4656542607600913 | 12709
+  70          | 1.518348623853211  | 5450 
+  Linear regression: casualties = 1.003 + 0.008 * speed_limit
 Average casualties by speed limit:
-  30 mph                     | ###### 0.8
-  40 mph                     | #### 0.5
-  50 mph                     | ######## 1
-  60 mph                     | ######################### 3
-Highest average casualties at 60 mph (3.0 per accident).
+  -1 mph                     | ################ 1
+  20 mph                     | ################## 1.12515
+  30 mph                     | ################### 1.21416
+  40 mph                     | ###################### 1.36563
+  50 mph                     | ######################## 1.47114
+  60 mph                     | ######################## 1.46565
+  70 mph                     | ######################### 1.51835
+Highest average casualties at 70 mph (1.5 per accident).
 
 === Road Accident Analysis Tool ===
 1. Q1: Accident severity by weather
@@ -88,22 +119,22 @@ Enter your choice (1-6):
 --- Q4: Accidents by day of week ---
   Day       | Accidents
   ----------+----------
-  Sunday    | 1        
-  Monday    | 1        
-  Tuesday   | 1        
-  Wednesday | 1        
-  Thursday  | 1        
-  Friday    | 3        
-  Saturday  | 1        
+  Sunday    | 11388    
+  Monday    | 14051    
+  Tuesday   | 14897    
+  Wednesday | 14915    
+  Thursday  | 15461    
+  Friday    | 16444    
+  Saturday  | 13771    
 Accidents by day:
-  Sunday                     | ######## 1
-  Monday                     | ######## 1
-  Tuesday                    | ######## 1
-  Wednesday                  | ######## 1
-  Thursday                   | ######## 1
-  Friday                     | ######################### 3
-  Saturday                   | ######## 1
-Busiest day: Friday (3 accidents).
+  Sunday                     | ################# 11388
+  Monday                     | ##################### 14051
+  Tuesday                    | ###################### 14897
+  Wednesday                  | ###################### 14915
+  Thursday                   | ####################### 15461
+  Friday                     | ######################### 16444
+  Saturday                   | #################### 13771
+Busiest day: Friday (16444 accidents).
 
 === Road Accident Analysis Tool ===
 1. Q1: Accident severity by weather
