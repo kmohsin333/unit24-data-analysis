@@ -45,7 +45,7 @@ Git was used throughout. There are five commits, one per stage (structure/loader
 
 ## Annotated output
 
-The file `output/run_output.txt` shows a full run on the sample file: 10 rows loaded, 1 duplicate removed, 9 clean rows saved, then the four analysis results printed as tables. This confirms the tool works end to end.
+The file `output/run_output.txt` shows a full run on the real STATS19 data set (2024): 100,927 rows loaded, 0 duplicates removed, 100,927 clean rows saved, then the four analysis results printed as tables and text bar charts. For example, Q1 shows 79,601 accidents in fine weather and 12,328 in rain; Q2 shows single carriageways account for 73,618 accidents and 93,099 casualties; Q3 shows most accidents (50,260) at 30 mph; Q4 shows Friday is the busiest day (16,444 accidents). This confirms the tool works end to end on the full data set.
 
 ## Bibliography (Harvard)
 
