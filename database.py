@@ -52,35 +52,35 @@ def run_query(conn, sql):
 
 def q1_weather_severity(conn):
     return run_query(conn, """
-        SELECT Weather_Conditions, Accident_Severity, COUNT(*) AS n
+        SELECT weather_conditions, collision_severity, COUNT(*) AS n
         FROM accidents
-        GROUP BY Weather_Conditions, Accident_Severity
-        ORDER BY Weather_Conditions, Accident_Severity
+        GROUP BY weather_conditions, collision_severity
+        ORDER BY weather_conditions, collision_severity
     """)
 
 
 def q2_road_type_casualties(conn):
     return run_query(conn, """
-        SELECT Road_Type, COUNT(*) AS accidents, SUM(CAST(Number_of_Casualties AS INTEGER)) AS casualties
+        SELECT road_type, COUNT(*) AS accidents, SUM(CAST(number_of_casualties AS INTEGER)) AS casualties
         FROM accidents
-        GROUP BY Road_Type
+        GROUP BY road_type
         ORDER BY casualties DESC
     """)
 
 
 def q3_speed_vs_casualties(conn):
     return run_query(conn, """
-        SELECT Speed_limit, AVG(CAST(Number_of_Casualties AS REAL)) AS avg_casualties, COUNT(*) AS n
+        SELECT speed_limit, AVG(CAST(number_of_casualties AS REAL)) AS avg_casualties, COUNT(*) AS n
         FROM accidents
-        GROUP BY Speed_limit
-        ORDER BY Speed_limit
+        GROUP BY speed_limit
+        ORDER BY speed_limit
     """)
 
 
 def q4_peak_times(conn):
     return run_query(conn, """
-        SELECT Day_of_Week, COUNT(*) AS n
+        SELECT day_of_week, COUNT(*) AS n
         FROM accidents
-        GROUP BY Day_of_Week
-        ORDER BY Day_of_Week
+        GROUP BY day_of_week
+        ORDER BY day_of_week
     """)

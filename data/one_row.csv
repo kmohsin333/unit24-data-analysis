@@ -1,2 +1,2 @@
-Accident_Index,Longitude,Latitude,Accident_Severity,Number_of_Vehicles,Number_of_Casualties,Date,Day_of_Week,Time,Road_Type,Speed_limit,Light_Conditions,Weather_Conditions,Road_Surface_Conditions,Urban_or_Rural_Area
+collision_index,longitude,latitude,collision_severity,number_of_vehicles,number_of_casualties,date,day_of_week,time,road_type,speed_limit,light_conditions,weather_conditions,road_surface_conditions,urban_or_rural_area
 2024010100002,-0.1300,51.5100,3,1,0,2024-03-15,6,09:05,Dual carriageway,40,Daylight,Fine no high winds,Dry,1
