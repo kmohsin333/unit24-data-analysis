@@ -9,51 +9,73 @@
 
 ## Introduction
 
-This report describes how the road accident analysis tool was built. The tool was developed in Python with SQL (via SQLite), following the LO2 design. It runs from the command line and answers four questions about a UK road-accident data set.
+This report describes how the road accident analysis tool was built. The tool was developed in Python with SQL through SQLite, following the LO2 design. It runs from the command line and answers four questions about a large UK road-accident data set.
 
 ## Main stages of development
 
-1. **Project structure and configuration.** I created the folder layout and a single `config.py` file holding all settings (file paths, numeric and text fields). Keeping settings in one place makes the tool easy to change later.
-2. **CSV loader.** `loader.py` reads the CSV with Python's `csv` module and returns rows as dictionaries. It reports a clear error if the file is missing.
-3. **Cleaning.** `cleaner.py` fills missing numbers with the column median, fills missing text with "Unknown", removes exact duplicates using a Python set, flags outliers and normalises dates and times.
-4. **Storage.** `database.py` creates a SQLite table from the CSV header and inserts the clean rows. It also holds the SQL queries for the four questions.
-5. **Analysis and display.** `analysis.py` adds the extra maths (linear regression) and prints simple text tables, summaries and text bar charts. `main.py` loads and cleans the data automatically on startup and then offers a menu of the four questions.
-6. **Testing.** I ran the tool on the sample file, an empty file, a one-row file and a wrong file name to check error handling.
+The work was saved in small Git commits, one per stage, so progress could be tracked and reversed if needed.
+
+**Stage 1 – Project structure and configuration.** I created the folder layout and a single `config.py` holding all settings: file paths, lists of numeric and text fields, and decoding maps for coded values such as weather and road type.
+
+**Stage 2 – CSV loader.** `loader.py` reads the CSV using Python's built-in `csv` module and returns rows as dictionaries. It checks whether the file exists first, so a missing file produces a clear message instead of a crash.
+
+**Stage 3 – Cleaning.** `cleaner.py` fills missing numbers with the column median, fills missing text with "Unknown", removes exact duplicate rows using a Python set, flags unusual values such as extreme speed limits, and converts dates and times into one standard format.
+
+**Stage 4 – Storage and SQL.** `database.py` creates a SQLite table from the CSV header and inserts the cleaned rows. It also holds the SQL queries that answer the four questions. SQL does the counting, averaging, grouping and sorting, while Python handles everything else.
+
+**Stage 5 – Analysis and display.** `analysis.py` adds the extra maths, including linear regression and text bar charts, and prints simple tables. `main.py` loads and cleans the data automatically when the tool starts, then shows a menu of the four questions.
+
+**Stage 6 – Testing and evidence.** I ran the tool on the real data set and on several small test files. Results were captured in `output/run_output.txt` and `output/test_results.txt`. A README file was written with clear run instructions.
 
 ## Changes from the original design
 
-The design (LO2) mentioned charts as PNG files. To keep the tool simple and runnable without extra libraries, I replaced charts with text tables printed in the console. The results are the same; only the display changed. I also kept all cleaning rules exactly as designed (median, "Unknown", set-based dedup, outlier flags, date normalisation).
+The LO2 design mentioned charts saved as PNG files. To keep the tool simple and runnable without extra libraries, I replaced graphical charts with text tables and text bar charts printed in the console. The results are the same; only the way they are shown changed. All the cleaning rules from the design were kept exactly as planned: median for missing numbers, "Unknown" for missing text, set-based removal of duplicates, flagging of outliers, and normalisation of dates and times. The two-language design (Python plus SQL through SQLite) was also kept unchanged.
 
 ## Problems met and how they were solved
 
-- **Missing file.** The first version crashed when the file did not exist. I added a check in `loader.load_csv` that returns `None` and prints a clear message, which `main.py` handles gracefully.
-- **Empty data set.** Running the analysis on an empty database caused a divide-by-zero in the linear regression. I added a guard so it returns 0 when there are no values.
-- **Duplicate header columns.** SQLite did not like some column names, so I added a helper that replaces unsafe characters with underscores.
-- **Mixed date formats.** The sample file used both `YYYY-MM-DD` and `DD/MM/YYYY`. The cleaner now tries both and converts to one format.
+**Missing file.** The first version crashed when the file did not exist. I added a check in `loader.load_csv` that returns `None` and prints a clear message, which `main.py` handles gracefully.
+
+**Empty data set.** Running the analysis on an empty database caused a divide-by-zero error in the linear regression. I added a guard so the function returns zero when there are no values.
+
+**Column names.** SQLite did not accept some column names from the real STATS19 file, and the real file uses snake_case names such as `speed_limit` while my sample used title case. I added a helper that replaces unsafe characters with underscores, and aligned all field names with the real data set.
+
+**Invalid data and missing columns.** A row with text such as "abc" in a number column made the analysis crash, so I added a check that skips such rows and counts them. If a CSV is missing a column the tool needs (for example `weather_conditions`), the tool now prints a clear error and stops.
+
+**Mixed date formats and coded values.** The data used both day/month/year and year-month-day, and uses numbers (1, 2, 3 ...) for weather, road type and severity. The cleaner now tries both date formats and converts everything to year-month-day, and I added decoding maps in `config.py` so the output shows readable names such as "Fine, no high winds" instead of "1".
 
 ## Two languages working together
 
-The tool uses Python (general-purpose) and SQL (data analysis). Python handles loading, cleaning, the menu, logging and display. SQL handles counting, averaging, grouping and sorting inside SQLite. The link is Python's built-in `sqlite3` module: Python sends a SQL string, SQLite runs it and returns the rows as a list, and Python formats them. No separate server is needed.
+The tool uses two languages, as required. Python is the general-purpose language and SQL is the data analysis language. Python handles loading the file, cleaning the data, running the menu, logging and displaying results. SQL handles counting, averaging, grouping and sorting inside the SQLite database.
+
+The two parts are linked by Python's built-in `sqlite3` module. Python opens the database file, sends a SQL query as a text string, and receives the results as a list of rows. No separate database server is needed, which makes the tool easy to install on any computer. User input is passed to queries as separate values (parameters), so it cannot change the query itself. Python catches errors from either side and writes them to the log.
 
 ## Good coding practice
 
-The code follows the LO1 practice: meaningful names (`load_csv`, `fill_missing`), small single-action functions, comments on every function, local variables declared close to use, short lines, and all settings grouped in `config.py`. Global variables are documented there.
+The code follows the practice identified in LO1. Meaningful names are used for variables, constants and functions, such as `load_csv` and `fill_missing`. Each function does one small job and takes few parameters. Comments explain what each function does, and local variables are declared close to where they are used. All configurable settings are grouped together at the top of `config.py`, so they are easy to find and change.
 
 ## Evidence of version control
 
-Git was used throughout. There are five commits, one per stage (structure/loader, cleaner, database, analysis/menu, README and sample data). The commit history is saved in `commit_history.txt`.
+Git was used throughout development. Work was saved in small commits, one per stage: project structure and loader, cleaner, database, analysis and menu, README and sample data, development report, and later fixes for clearer output and the full data set. The commit history is saved in `commit_history.txt` and `commit_history_full.txt` as evidence.
 
-## Annotated output
+## Screenshots of the tool running
 
-The file `output/run_output.txt` shows a full run on the real STATS19 data set (2024): 100,927 rows loaded, 0 duplicates removed, 100,927 clean rows saved, then the four analysis results printed as tables and text bar charts. For example, Q1 shows 79,601 accidents in fine weather and 12,328 in rain; Q2 shows single carriageways account for 73,618 accidents and 93,099 casualties; Q3 shows most accidents (50,260) at 30 mph; Q4 shows Friday is the busiest day (16,444 accidents). This confirms the tool works end to end on the full data set.
+The following screenshots show the tool running on the full 2024 data set (100,927 collisions). Each screenshot is annotated to explain the key parts of the output.
+
+*(Screenshot 1 will be inserted here: startup and menu)*
+
+*(Screenshot 2 will be inserted here: Q1 results with bar chart)*
+
+*(Screenshot 3 will be inserted here: Q2, Q3 and Q4 results)*
+
+*(Screenshot 4 will be inserted here: error handling for a missing file)*
 
 ## Bibliography (Harvard)
 
 - Clarke, J. (2020) *Software Developer*. BCS.
 - Martin, R. C. (2017) *Clean Architecture*. London: Pearson, Addison-Wesley.
-- Python Software Foundation (2024) *csv module*. Available at: https://docs.python.org/3/library/csv.html (Accessed: 22 November 2026).
-- Python Software Foundation (2024) *sqlite3 module*. Available at: https://docs.python.org/3/library/sqlite3.html (Accessed: 22 November 2026).
-- UK Government (2024) *Road Safety Data (STATS19)*. data.gov.uk. Available at: https://data.gov.uk/dataset/road-accidents-safety-data (Accessed: 22 November 2026).
+- Python Software Foundation (2024) *csv module*. Available at: https://docs.python.org/3/library/csv.html (Accessed: 27 November 2026).
+- Python Software Foundation (2024) *sqlite3 module*. Available at: https://docs.python.org/3/library/sqlite3.html (Accessed: 27 November 2026).
+- UK Government (2024) *Road Safety Data (STATS19)*. data.gov.uk. Available at: https://data.gov.uk/dataset/road-accidents-safety-data (Accessed: 27 November 2026).
 
 ---
 
