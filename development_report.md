@@ -65,9 +65,11 @@ The following screenshots show the tool running on the full 2024 data set (100,9
 
 ![Screenshot 2 - Q1 results with bar chart](E:\Screenshots\ss LO3 3.png)
 
-![Screenshot 3 - Q2, Q3 and Q4 results](E:\Screenshots\ss LO3 4.png)
+![Screenshot 3 - Q2 and Q3 results](E:\Screenshots\ss LO3 4.png)
 
-![Screenshot 4 - Error handling for a missing file](E:\Screenshots\SS LO3 5.png)
+![Screenshot 4 - Q4 results and exit](E:\Screenshots\SS LO3 5.png)
+
+Error handling is evidenced by the test results in output/test_results.txt (Tests 2 and 9).
 
 ## Bibliography (Harvard)
 
