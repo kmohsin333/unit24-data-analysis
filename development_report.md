@@ -61,13 +61,13 @@ Git was used throughout development. Work was saved in small commits, one per st
 
 The following screenshots show the tool running on the full 2024 data set (100,927 collisions). Each screenshot is annotated to explain the key parts of the output.
 
-*(Screenshot 1 will be inserted here: startup and menu)*
+![Screenshot 1 - Startup and menu](E:\Screenshots\ss LO3 1.png)
 
-*(Screenshot 2 will be inserted here: Q1 results with bar chart)*
+![Screenshot 2 - Q1 results with bar chart](E:\Screenshots\ss LO3 3.png)
 
-*(Screenshot 3 will be inserted here: Q2, Q3 and Q4 results)*
+![Screenshot 3 - Q2, Q3 and Q4 results](E:\Screenshots\ss LO3 4.png)
 
-*(Screenshot 4 will be inserted here: error handling for a missing file)*
+![Screenshot 4 - Error handling for a missing file](E:\Screenshots\SS LO3 5.png)
 
 ## Bibliography (Harvard)
 
