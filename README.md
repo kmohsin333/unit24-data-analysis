@@ -50,3 +50,8 @@ SQLite runs it and returns the rows, Python formats them.
 ## Getting the real dataset
 Download from data.gov.uk (UK road safety data, STATS19), save as
 `data/stats19_2024.csv`. See LO1/LO2 for details.
+
+## Repository contents
+The root of this repository holds the LO3 tool and development report.
+The folders `LO1/`, `LO2/` and `LO4/` hold the reports, design and testing
+deliverables for the other learning outcomes.
