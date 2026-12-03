@@ -88,9 +88,31 @@ def normalise_dates(rows):
     return rows
 
 
+def _row_has_invalid_number(row):
+    """Return True if a numeric field has a non-blank, non-numeric value."""
+    for field in config.NUMERIC_FIELDS:
+        val = row.get(field, "").strip()
+        if val != "" and val != "-1":
+            try:
+                float(val)
+            except ValueError:
+                return True
+    return False
+
+
 def clean(rows):
+    # skip rows with invalid (non-numeric) values in numeric fields
+    invalid = 0
+    valid_rows = []
+    for row in rows:
+        if _row_has_invalid_number(row):
+            invalid += 1
+        else:
+            valid_rows.append(row)
+    rows = valid_rows
+
     rows = fill_missing(rows)
     rows = normalise_dates(rows)
     rows, removed = remove_duplicates(rows)
     rows = flag_outliers(rows)
-    return rows, removed
+    return rows, removed, invalid

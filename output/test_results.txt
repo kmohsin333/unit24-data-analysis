@@ -1,0 +1,21 @@
+Test no. | Description | Input data | Expected result | Actual result | Pass/Fail
+------------------------------------------------------------------------------------------------------------------------
+1 | Unit: load a valid CSV | sample_10_rows.csv | 10 rows loaded, no error | 10 rows loaded, no error | Pass
+2 | Unit: file not found | wrong_name.csv | Clear error message, no crash | None returned (file not found) | Pass
+3 | Unit: remove duplicates | file with 2 identical rows | Only 1 copy remains | 1 removed | Pass
+4 | Unit: missing value in number column | row with blank Speed_limit | Value filled by median rule | Speed_limit filled with 35 | Pass
+5 | Unit, boundary: empty file | header row only | Message: no data, tool does not crash | 0 rows after clean, no crash | Pass
+6 | Unit, boundary: one row | single data row | Row loaded and analysed | 1 row loaded and cleaned | Pass
+7 | Unit, boundary: maximum values | Speed_limit 70, casualties 99 | Handled without error | row kept, outlier=yes | Pass
+8 | Unit, invalid: text in number column | abc in Speed_limit | Row skipped and logged, no crash | skipped 1, kept 0 | Pass
+9 | Unit, invalid: missing column | CSV without weather_conditions | Clear error, tool stops gracefully | missing columns: ['weather_conditions'] | Pass
+10 | Unit: average of known values | values 2, 4, 6 | 4.0 | 4.0 | Pass
+11 | Unit: chi-square weather and severity | balanced 2x2 table | chi-square value returned | chi2=0.00 | Pass
+12 | Unit: linear regression | y=2x | a=0, b=2 | a=0.00, b=2.00 | Pass
+13 | Unit: t-test urban and rural | sample with urban and rural rows | t value and p-value printed | Not implemented in tool (scope decision) | Fail
+14 | Unit: chart created | full run | PNG/text chart produced | Text bar chart printed (design changed in LO3) | Pass
+15 | Unit: log created | full run | tool.log contains entries | exists=True | Pass
+16 | Integration: full run from start to finish | stats19_2024.csv | Results saved, log created | 100927 clean rows | Pass
+17 | Integration, data-driven: same test on several files | small, empty and one-row CSVs | Each file gives its own expected result | all loaded without error | Pass
+
+Total: 17 tests, 16 pass, 1 fail/N-A

@@ -1,0 +1,2 @@
+collision_index,longitude,latitude,collision_severity,number_of_vehicles,number_of_casualties,date,day_of_week,time,road_type,speed_limit,light_conditions,weather_conditions,road_surface_conditions,urban_or_rural_area
+2024010100012,-0.2300,51.6100,2,2,1,2024-03-25,6,abc,Single carriageway,notanumber,Daylight,Fine no high winds,Dry,1

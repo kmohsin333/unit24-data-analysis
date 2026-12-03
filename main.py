@@ -32,10 +32,22 @@ def load_and_clean(file_path):
         print("Error: file not found:", file_path)
         return None, None, 0
 
+    # check that the required columns are present
+    missing_cols = [c for c in (config.NUMERIC_FIELDS + config.TEXT_FIELDS)
+                    if c not in header]
+    if missing_cols:
+        msg = "Missing required column(s): %s" % ", ".join(missing_cols)
+        print("Error:", msg)
+        logging.error(msg)
+        return None, None, 0
+
     print("Loaded %d rows." % len(rows))
     logging.info("Loaded %d rows." % len(rows))
 
-    rows, removed = cleaner.clean(rows)
+    rows, removed, invalid = cleaner.clean(rows)
+    if invalid:
+        print("Skipped %d row(s) with invalid (non-numeric) data." % invalid)
+        logging.warning("Skipped %d row(s) with invalid data." % invalid)
     print("Removed %d duplicate rows." % removed)
     logging.info("Removed %d duplicate rows." % removed)
 
