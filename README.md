@@ -1,57 +1,27 @@
 # Road Accident Analysis Tool (LO3)
 
-A simple command-line tool that loads a UK road-accident CSV file, cleans it,
-stores it in a SQLite database and answers four analysis questions.
+This is a simple command-line tool for the Unit 24 project. It reads a UK road-accident CSV file, cleans the data, stores it in a SQLite database and answers four questions using SQL and Python.
 
-## Requirements
-- Python 3 (no extra libraries needed - only the standard library)
+## What you need
 
-## How to run
-1. Open a terminal in this folder.
-2. (Optional) Put the real data file at `data/stats19_2024.csv`.
-   For a quick demo the sample file `data/sample_10_rows.csv` is used automatically.
-3. Run:
-   ```
-   python main.py
-   ```
-4. The tool loads and cleans the data on startup and prints "Data cleaned and ready".
-   Then choose from the menu:
-   - 1: Q1 - Accident severity by weather
-   - 2: Q2 - Casualties by road type
-   - 3: Q3 - Speed limit vs severity
-   - 4: Q4 - Peak times and days
-   - 5: Show the data dictionary
-   - 6: Exit
+Python 3. No extra libraries are needed because the tool only uses the standard library.
 
-## Note on the data set
-The tool analyses ALL rows of whatever file is loaded. The sample file has only
-10 rows (9 after removing a duplicate), so the demo results are small. With the
-real stats19_2024.csv (tens of thousands of rows) every result reflects the whole
-data set. No code change is needed.
+## Using the tool
 
-## Files
-- `config.py` - all settings in one place
-- `loader.py` - reads the CSV file
-- `cleaner.py` - fills missing values, removes duplicates, flags outliers, fixes formats
-- `database.py` - stores data in SQLite and runs the SQL queries
-- `analysis.py` - extra maths (regression) and printing helpers
-- `main.py` - menu and program flow
-- `data/` - CSV files
-- `output/` - result files
-- `tool.log` - log of every action and error
+Open a terminal in the project folder and start main.py with Python. The tool loads and cleans the data by itself, then shows a menu. Pick a number from 1 to 6 and press Enter.
 
-## Two languages
-The tool uses Python (general-purpose) and SQL (data analysis).
-Python handles loading, cleaning, the menu, charts and logging.
-SQL handles counting, averaging, grouping and sorting inside SQLite.
-The link is Python's built-in `sqlite3` module: Python sends a SQL query,
-SQLite runs it and returns the rows, Python formats them.
+The menu offers the four analysis questions, a way to view the data dictionary, and an option to exit. Results appear in the terminal as tables and simple bar charts.
 
-## Getting the real dataset
-Download from data.gov.uk (UK road safety data, STATS19), save as
-`data/stats19_2024.csv`. See LO1/LO2 for details.
+## The data
 
-## Repository contents
-The root of this repository holds the LO3 tool and development report.
-The folders `LO1/`, `LO2/` and `LO4/` hold the reports, design and testing
-deliverables for the other learning outcomes.
+The real data file should be saved in the data folder as stats19_2024.csv. It can be downloaded from data.gov.uk under UK road safety data (STATS19, 2024). A small sample file is included and is used automatically when the real file is not present. The sample has only ten rows, so the results are small; with the real file, the results cover the whole data set.
+
+## How the two languages work together
+
+Python handles loading, cleaning, the menu, logging and display. SQL handles counting, averaging, grouping and sorting inside SQLite. The link between them is Python's built-in sqlite3 module: Python sends a query, SQLite returns the rows, and Python prints them as tables and charts.
+
+## Folder contents
+
+The Python files are main.py, config.py, loader.py, cleaner.py, database.py and analysis.py. Configurable settings are kept in config.py. The data folder holds the CSV files, and the output folder holds the saved run and test results. The development report is in development_report.docx, and the Git history is in the commit history files.
+
+The other learning outcomes are in the LO1, LO2 and LO4 folders at the top level of this repository.
